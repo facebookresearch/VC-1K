@@ -15,6 +15,12 @@ The dataset is organized as follows:
 - **`./video_with_even_fps/`** — 930 videos with a consistent (even) frame rate.
 - **`./video_with_jitter_fps/`** — 77 videos exhibiting frame rate jitter caused by device variability.
 
+When joining metadata to videos, use the exact `file_name` value, including the extension's case. One iOS clip (`3683961729.MOV`) was renamed to correct `1280x780` to `1280x720` in its filename; the video contents are unchanged.
+
+### Frame rate for jitter clips
+
+For clips in `video_with_jitter_fps/`, `_30_` in the filename and `30` in the `fps` column indicate the nominal frame rate. The `comments` column of the `jitter fps` sheet records the measured average (for example, `fps 28.82`). An average does not capture per-frame timing. For codec benchmarks, preserve the source frame timestamps when possible and use the actual video duration to calculate bitrate instead of assuming a constant 30 fps.
+
 ## Collection Methodology
 
 The VC-1K dataset was collected through a structured data collection program engaging participants across five countries: the United States, Brazil, Mexico, India, and the Philippines. Participants were recruited to represent diverse demographics and were instructed to record short video sequences (~15 seconds) using their personal mobile devices in their natural environments (homes and public spaces).
@@ -88,7 +94,7 @@ This diversity ensures that technologies are evaluated across a representative r
 
 ## Content Characteristics
 
-The majority of sequences (89%) feature a front-facing talking head, representative of the dominant video calling modality. The remaining sequences feature rear-camera footage capturing environments and objects, representing screen-sharing or environmental-show scenarios common in video calls.
+Most clips feature a front-camera talking head, representative of the dominant video calling modality. Camera direction and talking-head presence are separate attributes: one rear-camera clip shows a talking head in a mirror, so 108 of the 109 rear-camera clips do not have a talking head.
 
 Motion levels are intentionally skewed toward slow motion (57%), reflecting typical video calling behavior where participants are relatively stationary, with medium (30%) and fast (13%) motion sequences providing challenging test cases for encoder motion estimation.
 
