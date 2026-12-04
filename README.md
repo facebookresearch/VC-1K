@@ -15,6 +15,8 @@ The dataset is organized as follows:
 - **`./video_with_even_fps/`** — 930 videos with a consistent (even) frame rate.
 - **`./video_with_jitter_fps/`** — 77 videos exhibiting frame rate jitter caused by device variability.
 
+When joining metadata to videos, use the exact `file_name` value, including the extension's case.
+
 ### Frame rate for jitter clips
 
 For clips in `video_with_jitter_fps/`, `_30_` in the filename and `30` in the `fps` column indicate the nominal frame rate. The `comments` column of the `jitter fps` sheet records the measured average (for example, `fps 28.82`). An average does not capture per-frame timing. For codec benchmarks, preserve the source frame timestamps when possible and use the actual video duration to calculate bitrate instead of assuming a constant 30 fps.
